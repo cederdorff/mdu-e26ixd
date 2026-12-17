@@ -29,7 +29,7 @@ Slides ligger ikke her, men i [`slides/`](../slides/), fordi Vite bygger og depl
 | Slides | Mappen `slides/forloeb-nr/`, fx `slides/customer-experience-01/` | `slides/` | På GitHub Pages, via link |
 | Kodeeksempler | Egne repos, fx `mdu-e26ixd-produktkort` og `mdu-e26ixd-webshop` | GitHub | Via link og GitHub template |
 
-Kun filer, der starter med `race-`, kommer på Canvas. Alt andet linkes til der, hvor det ligger.
+Kun filer, der starter med `race-` og et nummer (`race-01-…`), kommer på Canvas. Derfor kommer `race-js-case.md` ikke med. Alt andet linkes til der, hvor det ligger.
 
 ## Undervisningssider og Canvas
 

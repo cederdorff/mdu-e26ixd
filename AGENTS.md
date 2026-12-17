@@ -20,7 +20,7 @@ Holdet MDU-E26IXD: 2. semester forår 2027 og 3. semester efterår 2027. Planen 
 
 ## Struktur
 
-- Materialer organiseres efter forløb i `undervisning/`, og typen står i filnavnet. Kun `race-*.md` synkroniseres til Canvas. Opgaver (`opgave-*.md`), cases og opslag (`undervisning/opslag/`) linkes til GitHub, og slides linkes til Pages. Se `undervisning/README.md`.
+- Materialer organiseres efter forløb i `undervisning/`, og typen står i filnavnet. Kun `race-nr-*.md` (fx `race-01-…`) synkroniseres til Canvas. Opgaver (`opgave-*.md`), cases og opslag (`undervisning/opslag/`) linkes til GitHub, og slides linkes til Pages. Se `undervisning/README.md`.
 - Links fra race-sider skal være absolutte, og `#`-overskriften skal være identisk med Canvas-modulets navn.
 
 ## Arbejd fokuseret

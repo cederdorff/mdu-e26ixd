@@ -50,6 +50,6 @@ Reveal.js-decks ligger i [`slides/`](slides/). Kør `npm run slides:dev` lokalt.
 
 ## Canvas-synkronisering
 
-Race-siderne (`undervisning/**/race-*.md`) synkroniseres automatisk til Canvas ved push til `main` med [`canvas-sync.yml`](.github/workflows/canvas-sync.yml). Alt andet linkes direkte fra race-siderne. Konventionerne står i [`undervisning/README.md`](undervisning/README.md).
+Race-siderne (`undervisning/**/race-[0-9][0-9]-*.md`) synkroniseres automatisk til Canvas ved push til `main` med [`canvas-sync.yml`](.github/workflows/canvas-sync.yml). Alt andet linkes direkte fra race-siderne. Konventionerne står i [`undervisning/README.md`](undervisning/README.md).
 
 Workflowet springer over, indtil repo-variablen `CANVAS_COURSE_ID` (forår 2027) og secret'en `CANVAS_ACCESS_TOKEN` er sat.
