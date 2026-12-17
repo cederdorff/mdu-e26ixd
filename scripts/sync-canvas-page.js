@@ -20,7 +20,8 @@ Standardadfærd:
   sync          Opretter siden som kladde eller opdaterer en eksisterende side.
                 Opdaterer også et entydigt tilknyttet modul og modulpunkt.
                 Ligger siden ikke i et modul, lægges den i modulet med samme
-                navn, eller et nyt upubliceret modul oprettes sidst i kurset.
+                navn, eller et nyt upubliceret modul oprettes. Har titlen en
+                dato, placeres modulet efter dato, ellers sidst i kurset.
   --exact-title Matcher kun sider og moduler med præcis samme titel, inklusive
                 dato. Bruges, når flere undervisningsgange har samme titel.
   --publish     Publicerer siden. Uden flaget bevares status på eksisterende sider.
@@ -227,10 +228,14 @@ async function addPageToModule({ baseUrl, courseId, page, token }) {
   if (module) {
     console.log(`Modul fundet: ${module.name}`);
   } else {
+    const position = await datePosition(modulesUrl, page.title, token);
+    const fields = { "module[name]": page.title };
+    if (position) fields["module[position]"] = String(position);
+
     module = await canvasRequest(modulesUrl, token, {
       method: "POST",
       headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: new URLSearchParams({ "module[name]": page.title }),
+      body: new URLSearchParams(fields),
     });
 
     // The create endpoint has no publish option, so make sure the new module is unpublished.
@@ -240,7 +245,7 @@ async function addPageToModule({ baseUrl, courseId, page, token }) {
       body: new URLSearchParams({ "module[published]": "false" }),
     });
 
-    console.log(`Modul oprettet (upubliceret, sidst i kurset): ${module.name}`);
+    console.log(`Modul oprettet (upubliceret, position ${module.position}): ${module.name}`);
   }
 
   await canvasRequest(`${modulesUrl}/${encodeURIComponent(module.id)}/items`, token, {
@@ -254,6 +259,28 @@ async function addPageToModule({ baseUrl, courseId, page, token }) {
   });
 
   console.log(`Modulpunkt tilføjet: ${page.title}`);
+}
+
+// The first dd-mm-yyyy in a name, as yyyymmdd, so "Creative Craft - 04-01-2027 - 15-01-2027" sorts by its start date.
+function nameDate(name) {
+  const match = name.match(/(\d{2})-(\d{2})-(\d{4})/);
+  return match ? Number(`${match[3]}${match[2]}${match[1]}`) : null;
+}
+
+// Position for a new module: right after the last module with the same or an earlier date.
+async function datePosition(modulesUrl, name, token) {
+  const date = nameDate(name);
+  if (!date) return null;
+
+  const listUrl = new URL(modulesUrl);
+  listUrl.searchParams.set("per_page", "100");
+  const modules = await canvasRequest(listUrl, token);
+  const dated = modules.filter((module) => nameDate(module.name));
+  if (dated.length === 0) return null;
+
+  const earlier = dated.filter((module) => nameDate(module.name) <= date);
+  if (earlier.length === 0) return Math.min(...dated.map((module) => module.position));
+  return Math.max(...earlier.map((module) => module.position)) + 1;
 }
 
 async function canvasRequest(url, token, options = {}) {
