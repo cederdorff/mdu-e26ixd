@@ -46,9 +46,10 @@ Kun filer, der starter med `race-` og et nummer (`race-01-…`), kommer på Canv
 
 Ved push til `main` synkroniserer [`canvas-sync.yml`](../.github/workflows/canvas-sync.yml) de race-sider, der er ændret. Kør workflowet manuelt under **Actions** for at synkronisere alle sider.
 
-- **Første gang** oprettes siden som kladde på Canvas. Findes der et modul med samme navn, lægges siden ind i det. Ellers oprettes et upubliceret modul sidst i kurset. Flyt modulet på plads, og publicér selv modul og side. Derefter opdaterer synkroniseringen både siden og navnet på modulet.
+- **Første gang** oprettes siden som kladde på Canvas. Findes der et modul med samme navn, lægges siden ind i det. Ellers oprettes et upubliceret modul, som placeres efter datoen i navnet (efter det sidste modul med samme eller tidligere dato). Publicér selv modul og side. Derefter opdaterer synkroniseringen både siden og navnet på modulet.
 - **Opsætning:** Workflowet springer over, indtil repo-variablen `CANVAS_COURSE_ID` er sat under **Settings → Secrets and variables → Actions**. Tokenet ligger i secret'en `CANVAS_ACCESS_TOKEN`.
 - **Lokalt:** `npm run canvas:preview -- <fil>` viser HTML'en, som Canvas får, uden at kalde Canvas.
+- **Samme titel flere gange** (fx "Faciliteret vejledning" på to datoer): Et eksakt titelmatch vinder altid. Ved oprettelse af flere sider med samme titel på én gang bruges `--exact-title`, så scriptet ikke omdøber den første i stedet for at oprette den næste.
 
 ## Opgaver
 
