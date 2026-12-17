@@ -21,6 +21,8 @@ Standardadfærd:
                 Opdaterer også et entydigt tilknyttet modul og modulpunkt.
                 Ligger siden ikke i et modul, lægges den i modulet med samme
                 navn, eller et nyt upubliceret modul oprettes sidst i kurset.
+  --exact-title Matcher kun sider og moduler med præcis samme titel, inklusive
+                dato. Bruges, når flere undervisningsgange har samme titel.
   --publish     Publicerer siden. Uden flaget bevares status på eksisterende sider.
   --notify      Beder Canvas om at sende opdateringsnotifikation.
 `);
@@ -49,7 +51,7 @@ const courseId = requiredEnv("CANVAS_COURSE_ID");
 const token = requiredEnv("CANVAS_ACCESS_TOKEN");
 const pagesUrl = `${baseUrl}/api/v1/courses/${encodeURIComponent(courseId)}/pages`;
 
-const matches = await findPagesByTitle(pagesUrl, title, token);
+const matches = pickMatches(await findPagesByTitle(pagesUrl, title, token), (page) => page.title, title);
 if (matches.length > 1) {
   throw new Error(`Canvas har flere sider med titlen "${title}". Omdøb dubletterne, før du synkroniserer.`);
 }
@@ -122,6 +124,14 @@ function titleKey(title) {
     .trim()
     .replace(/\s+-\s+\d{2}-\d{2}-\d{4}$/, "")
     .replace(/^[A-ZÆØÅ]+(?:\/[A-ZÆØÅ]+)*\s+-\s+/, "");
+}
+
+// An exact title always wins. Without one, a single match on the title alone is renamed (new date or initials),
+// unless --exact-title is set. Several matches without an exact one are left to the caller to report.
+function pickMatches(candidates, getTitle, title) {
+  const exact = candidates.filter((candidate) => getTitle(candidate).trim() === title);
+  if (exact.length > 0 || flags.has("--exact-title")) return exact;
+  return candidates;
 }
 
 async function findPagesByTitle(pagesUrl, title, token) {
@@ -202,7 +212,11 @@ async function addPageToModule({ baseUrl, courseId, page, token }) {
   searchUrl.searchParams.set("per_page", "100");
 
   const modules = await canvasRequest(searchUrl, token);
-  const matches = modules.filter((module) => titleKey(module.name) === titleKey(page.title));
+  const matches = pickMatches(
+    modules.filter((module) => titleKey(module.name) === titleKey(page.title)),
+    (module) => module.name,
+    page.title,
+  );
 
   if (matches.length > 1) {
     throw new Error(`Canvas har flere moduler med navnet "${page.title}". Siden blev ikke tilføjet til et modul.`);
