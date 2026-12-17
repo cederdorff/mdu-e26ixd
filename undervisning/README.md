@@ -34,7 +34,8 @@ Kun filer, der starter med `race-` og et nummer (`race-01-…`), kommer på Canv
 ## Undervisningssider og Canvas
 
 - Brug nummeret fra skemaet, så filerne sorteres i undervisningsrækkefølge. Semesterstart bruger `00`.
-- `#`-overskriften er nøglen: den skal være identisk med skematitlen og med navnet på Canvas-modulet, fx `# RACE 1: Produktkort i HTML, CSS & JS`. Scriptet finder siden på Canvas ud fra titlen, så ret aldrig titlen direkte på Canvas.
+- `#`-overskriften er skematitlen efterfulgt af datoen som `dd-mm-yyyy`, fx `# RACE 1: Produktkort i HTML, CSS & JS - 20-01-2027`. Den bliver navnet på både siden og modulet på Canvas. Datoen skal passe med filnavnet, ellers stopper scriptet med en fejl. Ret aldrig titlen direkte på Canvas.
+- Scriptet finder siden og modulet ud fra titlen uden dato. Flyttes en undervisningsgang, så ret datoen i filnavnet og overskriften. Så bliver den eksisterende side og det eksisterende modul omdøbt, og der oprettes ikke nye.
 - Hver side indeholder formål, forberedelse, agenda og materialer. Brug samme opbygning som de eksisterende sider.
 - Links skal være absolutte, fordi relative links ikke virker på Canvas:
   - Opgaver, cases og opslag: `https://github.com/cederdorff/mdu-e26ixd/blob/main/undervisning/...`

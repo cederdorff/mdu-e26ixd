@@ -1,4 +1,4 @@
-# RACE 1: Produktkort i HTML, CSS & JS
+# RACE 1: Produktkort i HTML, CSS & JS - 20-01-2027
 
 ## Formål
 
