@@ -62,7 +62,7 @@ Du bruger ikke alle felter fra start. De kommer i brug, efterhånden som webshop
 | RACE 3 | `stock` (udsolgt) |
 | RACE 4 | Samme data, nu som `products.json` |
 | RACE 6 | `description`, `sizes`, `brand`, `color` (detaljeside) |
-| RACE 7 | `category` og `price` til filtrering og sortering |
+| RACE 7 | `price`, `stock` og `onSale` til filtrering og sortering |
 
 ## Design tokens
 
