@@ -101,29 +101,35 @@ function splitTitle(source) {
   return { title, bodyMarkdown: lines.join("\n").trim() };
 }
 
-// Race pages are named "Title - dd-mm-yyyy", with the date from the file name (race-01-2027-01-20-...).
+// Race pages are always named "Initials - Title - dd-mm-yyyy", e.g. "RACE - Produktkort i HTML, CSS & JS - 20-01-2027".
+// The date must match the file name (race-01-2027-01-20-...).
 function checkTitleDate(title, path) {
   const match = basename(path).match(/^race-\d+-(\d{4})-(\d{2})-(\d{2})-/);
   if (!match) return;
 
   const [, year, month, day] = match;
   const date = `${day}-${month}-${year}`;
-  if (!title.endsWith(` - ${date}`)) {
-    throw new Error(`Titlen skal slutte med " - ${date}" (datoen fra filnavnet), fx "# ${withoutDate(title)} - ${date}".`);
+  const format = /^[A-ZÆØÅ]+(?:\/[A-ZÆØÅ]+)* - .+ - \d{2}-\d{2}-\d{4}$/;
+
+  if (!format.test(title) || !title.endsWith(` - ${date}`)) {
+    throw new Error(`Titlen skal have formatet "Initialer - Titel - ${date}", fx "# RACE - ${titleKey(title)} - ${date}".`);
   }
 }
 
-// Pages and modules are matched without the date, so a new date renames them instead of creating new ones.
-function withoutDate(title) {
-  return title.trim().replace(/\s+-\s+\d{2}-\d{2}-\d{4}$/, "");
+// Pages and modules are matched on the title alone, so new initials or a new date rename them instead of creating new ones.
+function titleKey(title) {
+  return title
+    .trim()
+    .replace(/\s+-\s+\d{2}-\d{2}-\d{4}$/, "")
+    .replace(/^[A-ZÆØÅ]+(?:\/[A-ZÆØÅ]+)*\s+-\s+/, "");
 }
 
 async function findPagesByTitle(pagesUrl, title, token) {
   const searchUrl = new URL(pagesUrl);
-  searchUrl.searchParams.set("search_term", withoutDate(title));
+  searchUrl.searchParams.set("search_term", titleKey(title));
   searchUrl.searchParams.set("per_page", "100");
   const pages = await canvasRequest(searchUrl, token);
-  return pages.filter((page) => withoutDate(page.title) === withoutDate(title));
+  return pages.filter((page) => titleKey(page.title) === titleKey(title));
 }
 
 async function syncLinkedModule({ baseUrl, courseId, page, token }) {
@@ -192,11 +198,11 @@ async function syncLinkedModule({ baseUrl, courseId, page, token }) {
 async function addPageToModule({ baseUrl, courseId, page, token }) {
   const modulesUrl = `${baseUrl}/api/v1/courses/${encodeURIComponent(courseId)}/modules`;
   const searchUrl = new URL(modulesUrl);
-  searchUrl.searchParams.set("search_term", withoutDate(page.title));
+  searchUrl.searchParams.set("search_term", titleKey(page.title));
   searchUrl.searchParams.set("per_page", "100");
 
   const modules = await canvasRequest(searchUrl, token);
-  const matches = modules.filter((module) => withoutDate(module.name) === withoutDate(page.title));
+  const matches = modules.filter((module) => titleKey(module.name) === titleKey(page.title));
 
   if (matches.length > 1) {
     throw new Error(`Canvas har flere moduler med navnet "${page.title}". Siden blev ikke tilføjet til et modul.`);
