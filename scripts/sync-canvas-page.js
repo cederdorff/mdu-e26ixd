@@ -19,6 +19,8 @@ Standardadfærd:
   preview       Udskriver titel og Canvas-HTML uden API-kald.
   sync          Opretter siden som kladde eller opdaterer en eksisterende side.
                 Opdaterer også et entydigt tilknyttet modul og modulpunkt.
+                Ligger siden ikke i et modul, lægges den i modulet med samme
+                navn, eller et nyt upubliceret modul oprettes sidst i kurset.
   --publish     Publicerer siden. Uden flaget bevares status på eksisterende sider.
   --notify      Beder Canvas om at sende opdateringsnotifikation.
 `);
@@ -118,7 +120,7 @@ async function syncLinkedModule({ baseUrl, courseId, page, token }) {
   const moduleIds = [...new Set(linkedItems.map((item) => item.module_id))];
 
   if (moduleIds.length === 0) {
-    console.log("Modul: Siden er endnu ikke tilføjet til et modul; intet modulnavn blev ændret.");
+    await addPageToModule({ baseUrl, courseId, page, token });
     return;
   }
 
@@ -166,6 +168,54 @@ async function syncLinkedModule({ baseUrl, courseId, page, token }) {
     );
     console.log(`Modulpunkt opdateret: ${page.title}`);
   }
+}
+
+// Puts the page in the module with the same name, or creates that module (unpublished).
+async function addPageToModule({ baseUrl, courseId, page, token }) {
+  const modulesUrl = `${baseUrl}/api/v1/courses/${encodeURIComponent(courseId)}/modules`;
+  const searchUrl = new URL(modulesUrl);
+  searchUrl.searchParams.set("search_term", page.title);
+  searchUrl.searchParams.set("per_page", "100");
+
+  const modules = await canvasRequest(searchUrl, token);
+  const matches = modules.filter((module) => module.name.trim() === page.title);
+
+  if (matches.length > 1) {
+    throw new Error(`Canvas har flere moduler med navnet "${page.title}". Siden blev ikke tilføjet til et modul.`);
+  }
+
+  let module = matches[0];
+
+  if (module) {
+    console.log(`Modul fundet: ${module.name}`);
+  } else {
+    module = await canvasRequest(modulesUrl, token, {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({ "module[name]": page.title }),
+    });
+
+    // The create endpoint has no publish option, so make sure the new module is unpublished.
+    await canvasRequest(`${modulesUrl}/${encodeURIComponent(module.id)}`, token, {
+      method: "PUT",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({ "module[published]": "false" }),
+    });
+
+    console.log(`Modul oprettet (upubliceret, sidst i kurset): ${module.name}`);
+  }
+
+  await canvasRequest(`${modulesUrl}/${encodeURIComponent(module.id)}/items`, token, {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({
+      "module_item[type]": "Page",
+      "module_item[page_url]": page.url,
+      "module_item[title]": page.title,
+    }),
+  });
+
+  console.log(`Modulpunkt tilføjet: ${page.title}`);
 }
 
 async function canvasRequest(url, token, options = {}) {
