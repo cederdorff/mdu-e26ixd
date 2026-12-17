@@ -1,0 +1,19 @@
+{
+  "name": "mdu-e26ixd",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "canvas:preview": "node scripts/sync-canvas-page.js",
+    "canvas:sync": "node scripts/sync-canvas-page.js --push --sync-module",
+    "slides:dev": "vite --config slides/vite.config.js",
+    "slides:build": "vite build --config slides/vite.config.js",
+    "slides:preview": "vite preview --config slides/vite.config.js"
+  },
+  "dependencies": {
+    "marked": "^16.2.1",
+    "reveal.js": "^6.0.1"
+  },
+  "devDependencies": {
+    "vite": "^8.2.1"
+  }
+}
