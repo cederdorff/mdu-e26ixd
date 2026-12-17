@@ -8,7 +8,7 @@
 
 ## E26: faste beslutninger
 
-Holdet MDU-E26IXD: 2. semester forår 2027 og 3. semester efterår 2027. Planen for RACE-gangene ligger i `planlaegning/plan-2027.md` og må ikke deployes (den er udelukket i `deploy.yml`).
+Holdet MDU-E26IXD: 2. semester forår 2027 og 3. semester efterår 2027. Planen for RACE-gangene ligger i `planlaegning/plan-2027.md` og må ikke deployes. `deploy.yml` deployer kun slides, så der må ikke linkes til planen fra elevvendt materiale.
 
 - **Én stak over fire forløb:** JavaScript, React, Vite og React Router (declarative mode). Ingen Next.js. Data i CX som `products.js`, derefter `products.json`; fra Web App `fetch` mod Supabase REST (ikke supabase-js).
 - **Case:** RACE.js, et fiktivt tøjbrand. Se `undervisning/customer-experience/race-js-case.md` for brand, produkter, datastruktur og tokens. Brugerflade og data på engelsk, priser i DKK.
@@ -17,6 +17,11 @@ Holdet MDU-E26IXD: 2. semester forår 2027 og 3. semester efterår 2027. Planen 
 - **Kode:** Simpel, læsbar og uden unødige abstraktioner. Kommentarer og identifiers på engelsk; kun kommentarer, der forklarer dagens læringspointe.
 - **AI-progression:** tutor (2.1) → makker (2.2) → reviewer (3.1) → værktøj (3.2).
 - **Slides:** Ingen emojis, ingen tidsangivelser for de studerende, og opgaveslides skal kunne løses uden undervisningssiden.
+
+## Struktur
+
+- Materialer organiseres efter forløb i `undervisning/`, og typen står i filnavnet. Kun `race-*.md` synkroniseres til Canvas. Opgaver (`opgave-*.md`), cases og opslag (`undervisning/opslag/`) linkes til GitHub, og slides linkes til Pages. Se `undervisning/README.md`.
+- Links fra race-sider skal være absolutte, og `#`-overskriften skal være identisk med Canvas-modulets navn.
 
 ## Arbejd fokuseret
 

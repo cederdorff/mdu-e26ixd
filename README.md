@@ -16,7 +16,7 @@ Samlet materialeoversigt til 2. semester Interaction Design (IxD), Multimediedes
 
 | Dato | Undervisningsgang | Materialer |
 | --- | --- | --- |
-| 20. januar | RACE 1: Produktkort i HTML, CSS & JS | – |
+| 20. januar | [RACE 1: Produktkort i HTML, CSS & JS](undervisning/customer-experience/race-01-2027-01-20-produktkort-i-html-css-og-js.md) | [Opgave](undervisning/customer-experience/opgave-2027-01-20-produktkort-i-html-css-og-js.md), [template](https://github.com/cederdorff/mdu-e26ixd-produktkort) |
 | 22. januar | RACE 2: React - Components, Props & lister | – |
 | 29. januar | RACE 3: React - State & conditional rendering | – |
 | 12. februar | RACE 4: React Router, JSON-data & GitHub Pages | – |
@@ -42,7 +42,7 @@ Samlet materialeoversigt til 2. semester Interaction Design (IxD), Multimediedes
 
 ## Opslagsværk
 
-Samlet side med setup, deploy til GitHub Pages, Supabase og `.env`, med links til Opslag-slides. Kommer senere.
+Opslag på tværs af forløb (setup, deploy til GitHub Pages, Supabase og `.env`) samles i [`undervisning/opslag/`](undervisning/opslag/) med links til Opslag-slides. Kommer senere.
 
 ## Slides
 
@@ -50,4 +50,6 @@ Reveal.js-decks ligger i [`slides/`](slides/). Kør `npm run slides:dev` lokalt.
 
 ## Canvas-synkronisering
 
-Scriptet [`scripts/sync-canvas-page.js`](scripts/sync-canvas-page.js) er kopieret fra mdu-e25ixd. Workflowet til automatisk synkronisering er ikke sat op endnu, fordi Canvas-kursus-id'et for forår 2027 mangler.
+Race-siderne (`undervisning/**/race-*.md`) synkroniseres automatisk til Canvas ved push til `main` med [`canvas-sync.yml`](.github/workflows/canvas-sync.yml). Alt andet linkes direkte fra race-siderne. Konventionerne står i [`undervisning/README.md`](undervisning/README.md).
+
+Workflowet springer over, indtil repo-variablen `CANVAS_COURSE_ID` (forår 2027) og secret'en `CANVAS_ACCESS_TOKEN` er sat.

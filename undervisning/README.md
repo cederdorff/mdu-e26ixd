@@ -1,25 +1,60 @@
 # Undervisning
 
-Her ligger materialerne til de undervisningsgange, som RACE er ansvarlig for.
-
-Undervisningsgangene organiseres under deres faglige forløb:
-
-- `semesterstart/`
-- `customer-experience/`
-- `web-application/`
-
-Opret en Markdown-side til hver undervisningsgang. Brug formatet `race-nr-yyyy-mm-dd-kort-titel.md`, så filerne sorteres i undervisningsrækkefølge. Semesterstart bruger nummer `00`.
+Her ligger materialerne til de undervisningsgange, som RACE er ansvarlig for. Materialerne er organiseret efter forløb, ikke efter type. Typen står i filnavnet.
 
 ```text
 undervisning/
 ├── semesterstart/
 │   └── race-00-2027-01-18-semesterstart.md
 ├── customer-experience/
-│   └── race-01-2027-01-20-produktkort-i-html-css-og-js.md
-└── web-application/
-    └── race-08-2027-04-01-fetch-async-await-og-useeffect.md
+│   ├── race-01-2027-01-20-produktkort-i-html-css-og-js.md
+│   ├── opgave-2027-01-20-produktkort-i-html-css-og-js.md
+│   └── race-js-case.md
+├── web-application/
+│   └── race-08-2027-04-01-fetch-async-await-og-useeffect.md
+└── opslag/
+    └── deploy-til-github-pages.md
 ```
 
-Sidens overskrift skal være identisk med Canvas-modulets navn. Hver side indeholder formål, forberedelse, agenda og materialer. Slides, opgaver, kodeeksempler og øvrige filer kan placeres i forløbets mappe, når de bliver tilgængelige.
+Slides ligger ikke her, men i [`slides/`](../slides/), fordi Vite bygger og deployer dem.
 
-Tilføj links til undervisningsgangene under de relevante overskrifter i [repositoryets README](../README.md), så den fungerer som semesterets samlede indholdsfortegnelse.
+## Hvad bor hvor?
+
+| Type | Filnavn | Ligger | Studerende ser det |
+| --- | --- | --- | --- |
+| Undervisningsside | `race-nr-yyyy-mm-dd-kort-titel.md` | Forløbets mappe | På Canvas. Synkroniseres automatisk |
+| Opgave | `opgave-yyyy-mm-dd-kort-titel.md` | Forløbets mappe | På GitHub, via link fra undervisningssiden |
+| Case, guide og andet til ét forløb | Beskrivende navn, fx `race-js-case.md` | Forløbets mappe | På GitHub, via link |
+| Opslag på tværs af forløb | Beskrivende navn, fx `deploy-til-github-pages.md` | `opslag/` | På GitHub, via link |
+| Slides | Mappen `slides/forloeb-nr/`, fx `slides/customer-experience-01/` | `slides/` | På GitHub Pages, via link |
+| Kodeeksempler | Egne repos, fx `mdu-e26ixd-produktkort` og `mdu-e26ixd-webshop` | GitHub | Via link og GitHub template |
+
+Kun filer, der starter med `race-`, kommer på Canvas. Alt andet linkes til der, hvor det ligger.
+
+## Undervisningssider og Canvas
+
+- Brug nummeret fra skemaet, så filerne sorteres i undervisningsrækkefølge. Semesterstart bruger `00`.
+- `#`-overskriften er nøglen: den skal være identisk med skematitlen og med navnet på Canvas-modulet, fx `# RACE 1: Produktkort i HTML, CSS & JS`. Scriptet finder siden på Canvas ud fra titlen, så ret aldrig titlen direkte på Canvas.
+- Hver side indeholder formål, forberedelse, agenda og materialer. Brug samme opbygning som de eksisterende sider.
+- Links skal være absolutte, fordi relative links ikke virker på Canvas:
+  - Opgaver, cases og opslag: `https://github.com/cederdorff/mdu-e26ixd/blob/main/undervisning/...`
+  - Slides: `https://cederdorff.com/mdu-e26ixd/slides/customer-experience-01/`
+- Undervisningssiden er en oversigt. Trin, kode og løsninger hører til i opgaven.
+
+### Sådan synkroniseres
+
+Ved push til `main` synkroniserer [`canvas-sync.yml`](../.github/workflows/canvas-sync.yml) de race-sider, der er ændret. Kør workflowet manuelt under **Actions** for at synkronisere alle sider.
+
+- **Første gang** oprettes siden som kladde på Canvas. Læg den ind i det rigtige modul og publicér den selv. Derefter opdaterer synkroniseringen både siden og navnet på modulet.
+- **Opsætning:** Workflowet springer over, indtil repo-variablen `CANVAS_COURSE_ID` er sat under **Settings → Secrets and variables → Actions**. Tokenet ligger i secret'en `CANVAS_ACCESS_TOKEN`.
+- **Lokalt:** `npm run canvas:preview -- <fil>` viser HTML'en, som Canvas får, uden at kalde Canvas.
+
+## Opgaver
+
+- Opgaven har samme dato og korte titel som undervisningssiden, så de er nemme at parre.
+- Opbygning: formål, sådan bruger du opgaven, oversigt, trin med **Tjek**, sidder du fast?, refleksion og ekstraopgaver. Løsninger foldes ud med `<details>`.
+- Opgaveslides skal kunne løses uden opgaven. Opgaven er den fulde version med mere hjælp.
+
+## Repoets README
+
+Tilføj links til undervisningsgangen og dens materialer i [repositoryets README](../README.md), så den fungerer som semesterets samlede indholdsfortegnelse.
