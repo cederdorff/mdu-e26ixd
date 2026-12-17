@@ -2,20 +2,22 @@
 
 ## Formål
 
-Programmering på 2. semester starter med noget, du kender fra 1. semester: HTML, CSS og JavaScript. I dag bygger du et grid af produktkort til RACE.js, en fiktiv tøjbutik, som du kommer til at møde hele semesteret.
+Du starter 2. semester med noget, du kender: HTML, CSS og JavaScript. I dag bygger du et grid af produktkort til RACE.js, en fiktiv tøjbutik, du møder hele semesteret.
 
-Du starter med kort, der er skrevet i hånden i HTML, og arbejder dig frem trin for trin, til JavaScript laver alle kortene ud fra en liste med data. Det er sådan, rigtige sider virker: indholdet ligger i en database eller et andet system og ændrer sig hele tiden, så det giver sjældent mening at skrive det direkte i koden. Koden beskriver, hvordan et produkt ser ud, og dataene bestemmer, hvilke produkter der vises. Hvert trin løser et problem, som det forrige trin har vist dig. Undervejs genopfrisker du objekter, funktioner, arrays og løkker, og du lærer at hente data fra en anden fil med `import` og `export`.
+Du går trin for trin fra kort skrevet i hånden til kort, som JavaScript laver ud fra en liste med data. Sådan virker rigtige sider: koden beskriver, hvordan et produkt ser ud, og dataene bestemmer, hvilke der vises. Undervejs genopfrisker du objekter, funktioner, arrays og løkker, lærer `import` og `export`, og ser i Network-fanen, hvordan browseren henter filer fra en server.
 
-Før du koder, ser du, hvordan webbet hænger sammen: din browser (client) beder en server om filer, og serveren svarer. Du lærer at se den kommunikation i Network-fanen i DevTools. Den skal du bruge hele semesteret, og i Web App henter du data på præcis samme måde.
-
-Fokus er JavaScript, og især funktioner: hvad en parameter er, og hvad et argument er. Det er fundamentet for React, som du starter på i RACE 2.
+Fokus er funktioner: parameter og argument. Det er fundamentet for React i RACE 2.
 
 <hr style="margin: 2rem 0;">
 
 ## Forberedelse
 
 - Sørg for, at VS Code og Git virker, og at du kan logge ind på GitHub. Det satte vi op til semesterstarten.
-- Installér udvidelsen [Live Server](https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer) i VS Code.
+- Installér disse extensions i VS Code:
+  - [Live Server](https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer) – kører din side på en lokal server
+  - [es6-string-html](https://marketplace.visualstudio.com/items?itemName=Tobermory.es6-string-html) – syntax highlighting af HTML i template literals
+  - [Git Graph](https://marketplace.visualstudio.com/items?itemName=mhutchie.git-graph) – viser dine commits og branches som en graf
+  - Valgfrit: Jeg bruger temaet [Atom One Dark](https://marketplace.visualstudio.com/items?itemName=akamud.vscode-theme-onedark), men vælg selv det, du bedst kan lide.
 - Læs om [RACE.js-casen](https://github.com/cederdorff/mdu-e26ixd/blob/main/undervisning/customer-experience/race-js-case.md), så du kender brandet og produkterne.
 - Er JavaScript fra 1. semester lidt rusten, så kig på [objekter](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Working_with_objects) og [funktioner](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions) på MDN.
 
@@ -115,7 +117,6 @@ Fokus er JavaScript, og især funktioner: hvad en parameter er, og hvad et argum
 - **Webbet og Network-fanen:**
   - [Sådan virker webbet](https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works) (MDN)
   - [En oversigt over HTTP](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview) (MDN)
-  - [HTTP-statuskoder](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status) (MDN)
   - [Network-fanen i Chrome DevTools](https://developer.chrome.com/docs/devtools/network) (Chrome for Developers)
 - **JavaScript på MDN:**
   - [Objekter](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Working_with_objects)
