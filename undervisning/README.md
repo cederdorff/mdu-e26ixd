@@ -5,7 +5,7 @@ Her ligger materialerne til de undervisningsgange, som RACE er ansvarlig for. Ma
 ```text
 undervisning/
 ├── semesterstart/
-│   └── race-00-2027-01-18-semesterstart.md       # MNOR/RACE - Semesterstart - 18-01-2027
+│   └── race-00-2027-01-18-opstart-ixd.md       # RACE/MNOR - Opstart IXD - 18-01-2027
 ├── customer-experience/
 │   ├── race-01-2027-01-20-produktkort-i-html-css-og-js.md
 │   ├── opgave-2027-01-20-produktkort-i-html-css-og-js.md
@@ -33,7 +33,8 @@ Kun filer, der starter med `race-` og et nummer (`race-01-…`), kommer på Canv
 
 ## Undervisningssider og Canvas
 
-- Brug nummeret fra skemaet, så filerne sorteres i undervisningsrækkefølge. Semesterstart bruger `00`.
+- Brug nummeret fra skemaet, så filerne sorteres i undervisningsrækkefølge. Semesterstart bruger `00`. Gange uden eget RACE-nummer (selvstudier, produktionsdage, kick-off og faciliteret vejledning) får nummeret fra den forrige RACE-gang, fx `race-08-2027-04-02-selvstudie-din-foerste-supabase-tabel.md`. Datoen i filnavnet sørger for rækkefølgen.
+- Alle RACE-sider for semestret findes allerede, også dem, der kun har skabelonen, og deres titler matcher siderne på Canvas. Ret ikke i titlen, når du udfylder en side.
 - `#`-overskriften har **altid** formatet `Initialer - Titel - dd-mm-yyyy`, fx `# RACE - Produktkort i HTML, CSS & JS - 20-01-2027` eller `# MNOR/RACE - Semesterstart - 18-01-2027`. Den bliver navnet på både siden og modulet på Canvas. Scriptet stopper med en fejl, hvis formatet ikke passer, eller hvis datoen ikke passer med filnavnet. Ret aldrig titlen direkte på Canvas.
 - Scriptet finder siden og modulet ud fra titlen alene, uden initialer og dato. Flyttes en undervisningsgang, eller skifter initialerne, så ret filnavnet og overskriften. Så bliver den eksisterende side og det eksisterende modul omdøbt, og der oprettes ikke nye. Ændres selve titlen, oprettes en ny side.
 - Hver side indeholder formål, forberedelse, agenda og materialer. Brug samme opbygning som de eksisterende sider.
